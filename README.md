@@ -25,7 +25,9 @@ npm run build
 
 ## 部署
 
-站点通过 Cloudflare Workers 静态资源部署，绑定自定义域名 `oneshine.cv`（配置见 `wrangler.jsonc`）。
+线上地址：**https://oneshine.cv**（含 `www.oneshine.cv`）
+
+站点通过 Cloudflare Workers 静态资源部署，绑定自定义域名（配置见 `wrangler.jsonc`）。
 
 ```bash
 npm run build

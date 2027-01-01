@@ -7,6 +7,7 @@
     "not_found_handling": "single-page-application"
   },
   "routes": [
-    { "pattern": "oneshine.cv", "custom_domain": true }
+    { "pattern": "oneshine.cv", "custom_domain": true },
+    { "pattern": "www.oneshine.cv", "custom_domain": true }
   ]
 }
