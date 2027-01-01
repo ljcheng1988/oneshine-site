@@ -64,10 +64,10 @@ export function Rfq() {
       `Hardware: ${hardware.name} (${hardware.saltSpray})`,
       `Logo method: ${methodLabel} | Lettering: ${logoText || 'SUGE'}`,
       `Extra crafts: ${craftLabels.length ? craftLabels.join(', ') : 'Standard configuration (no add-ons)'}`,
-      `Custom die: ${customDie ? (quote.toolFee === 0 ? 'Yes (free at 2,000+ pcs)' : `Yes (¥${quote.toolFee})`) : 'Standard stock die'}`,
+      `Custom die: ${customDie ? (quote.toolFee === 0 ? 'Yes (free at 2,000+ pcs)' : `Yes ($${quote.toolFee})`) : 'Standard stock die'}`,
       `Quantity: ${qty} pcs (MOQ ${quote.moq} pcs)`,
-      `Estimated unit price: ¥${quote.unitPrice.toFixed(2)} / pc`,
-      `Estimated total: ¥${quote.total.toLocaleString('en-US')}`,
+      `Estimated unit price: $${quote.unitPrice.toFixed(2)} / pc (USD)`,
+      `Estimated total: $${quote.total.toLocaleString('en-US')}`,
       `Estimated lead time: ~${quote.leadDays} days`,
       `Sampling priority: ${sampleOrderText}`,
       `Notes: ${notes || 'None'}`,
@@ -304,7 +304,7 @@ export function Rfq() {
                       <NumberFlow
                         value={quote.total}
                         locales="en-US"
-                        prefix="¥"
+                        prefix="$"
                         format={{ useGrouping: true, maximumFractionDigits: 0 }}
                         transformTiming={flowTransform}
                         spinTiming={flowSpin}
@@ -312,7 +312,7 @@ export function Rfq() {
                       />
                     </div>
                     <div className="text-right text-[11px] text-[#cbb79d]">
-                      Unit ¥{quote.unitPrice.toFixed(2)} · ~{quote.leadDays} days
+                      Unit ${quote.unitPrice.toFixed(2)} · ~{quote.leadDays} days
                     </div>
                   </div>
                 </div>

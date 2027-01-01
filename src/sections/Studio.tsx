@@ -182,7 +182,7 @@ export function Studio() {
                             <div className="mt-1 text-[10px] text-mocha">{leather.finish}</div>
                             <div className="mt-1 flex items-center justify-between text-[10px] font-medium text-cognac">
                               <span>1.8mm · water-based PU</span>
-                              <span className="font-mono">+¥{leather.priceAdd.toFixed(2)}</span>
+                              <span className="font-mono">+${leather.priceAdd.toFixed(2)}</span>
                             </div>
                           </div>
                         </div>
@@ -304,7 +304,7 @@ export function Studio() {
                         <div className="mt-3 text-sm font-semibold text-espresso">{c.name}</div>
                         <div className="mt-0.5 font-mono text-[10px] text-mocha">{c.code}</div>
                         <div className="mt-1.5 text-[11px] font-medium text-cognac">
-                          {c.priceAdd === 0 ? 'Base color · +¥0.00' : `Custom color +¥${c.priceAdd.toFixed(2)}`}
+                          {c.priceAdd === 0 ? 'Base color · +$0.00' : `Custom color +$${c.priceAdd.toFixed(2)}`}
                         </div>
                       </button>
                     </MagicCard>
@@ -341,7 +341,7 @@ export function Studio() {
                       <div className="min-w-0">
                         <div className="truncate text-xs font-bold text-espresso">{h.name}</div>
                         <div className="mt-0.5 text-[10px] text-mocha">{h.saltSpray}</div>
-                        <div className="mt-0.5 font-mono text-[10px] text-cognac">+¥{h.surcharge.toFixed(2)}</div>
+                        <div className="mt-0.5 font-mono text-[10px] text-cognac">+${h.surcharge.toFixed(2)}</div>
                       </div>
                     </button>
                   );
@@ -381,7 +381,7 @@ export function Studio() {
                       )}
                       <span className="relative z-10 block">{m.name}</span>
                       <span className={cn('relative z-10 mt-0.5 block font-mono text-[10px] font-normal', active ? 'text-brass-light' : 'text-mocha/80')}>
-                        +¥{m.surcharge.toFixed(2)} / pc
+                        +${m.surcharge.toFixed(2)} / pc
                       </span>
                     </button>
                   );

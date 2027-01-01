@@ -97,7 +97,7 @@ function SortableSampleCard({ item, index }: { item: SampleItem; index: number }
       {/* Price + toggle */}
       <div className="flex shrink-0 flex-col items-end gap-2">
         <div className="font-mono text-sm font-bold text-espresso">
-          ¥{item.price}
+          ${item.price.toFixed(2)}
           <span className="text-[10px] font-normal text-mocha">/ style</span>
         </div>
         <RippleButton
@@ -291,7 +291,7 @@ export function SampleBox() {
                   <div className="text-[11px] text-mocha">Sample fees total</div>
                   <NumberFlow
                     value={sampleTotal}
-                    prefix="¥"
+                    prefix="$"
                     transformTiming={flowTransform}
                     spinTiming={flowSpin}
                     className="mt-1 block font-serif text-2xl font-bold text-cognac"

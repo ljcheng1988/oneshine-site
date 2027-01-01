@@ -161,7 +161,7 @@ export function Crafts() {
 
                       <div className="mt-4 flex items-center justify-between text-xs">
                         <span className="text-mocha">{c.summary}</span>
-                        <span className="font-mono font-semibold text-cognac">+¥{c.surcharge.toFixed(2)}</span>
+                        <span className="font-mono font-semibold text-cognac">+${c.surcharge.toFixed(2)}</span>
                       </div>
 
                       {/* Smooth height reveal via layout */}
@@ -250,7 +250,7 @@ export function Crafts() {
                     <div className="mt-1 text-mocha">MOQ contribution {moqScore}/40</div>
                     {customDie && (
                       <div className="mt-1 font-medium text-cognac">
-                         Custom die {quote.toolFee === 0 ? 'free' : '¥380'}
+                         Custom die {quote.toolFee === 0 ? 'free' : '$' + quote.toolFee}
                       </div>
                     )}
                   </div>
@@ -260,7 +260,7 @@ export function Crafts() {
                 <div className="mt-4 flex items-center justify-between rounded-2xl border border-[#e6ddd0] bg-white/70 px-3.5 py-3">
                   <div className="text-xs">
                     <div className="font-semibold text-espresso">Custom exclusive die</div>
-                    <div className="mt-0.5 text-[11px] text-mocha">¥380 · waived at ≥2,000 pcs</div>
+                    <div className="mt-0.5 text-[11px] text-mocha">$53 · waived at ≥2,000 pcs</div>
                   </div>
                   <Switch
                     checked={customDie}

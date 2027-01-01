@@ -16,7 +16,7 @@ export function Pricing() {
   const { qty, setQty, quote, leather, hardware, method, logoText } = useStudio();
   const { transition, flowTransform, flowSpin, flowOpacity, css } = useEasing();
 
-  const methodAdd = { deboss: 0, foil: 0.35, print: 0.22 }[method];
+  const methodAdd = { deboss: 0, foil: 0.05, print: 0.03 }[method];
   const fillPct = Math.min(100, Math.max(0, ((Math.min(qty, 10000) - 100) / (10000 - 100)) * 100));
 
   const flowProps = {
@@ -191,7 +191,7 @@ export function Pricing() {
                           {...flowProps}
                           value={tierUnit}
                           format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
-                          prefix="¥"
+                          prefix="$"
                           className={cn('font-serif text-3xl font-bold', active ? 'text-cognac' : 'text-espresso')}
                         />
                         <span className="text-xs text-mocha">/ pc</span>
@@ -232,13 +232,13 @@ export function Pricing() {
                       {...flowProps}
                       value={quote.unitPrice}
                       format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
-                      prefix="¥"
+                      prefix="$"
                       className="font-serif text-6xl font-bold tracking-tight text-brass-light"
                     />
                     <span className="text-sm text-[#b9a892]">/ pc</span>
                   </div>
                   <div className="mt-2 flex items-center gap-2 text-xs text-[#b9a892]">
-                    <span>Comparable retail reference ¥{SAMPLE_RETAIL_UNIT.toFixed(2)}</span>
+                    <span>Comparable retail reference ${SAMPLE_RETAIL_UNIT.toFixed(2)}</span>
                     <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
                       <TrendingDown className="size-3" />
                       <NumberFlow {...flowProps} value={quote.savingPct} format={{ maximumFractionDigits: 1 }} suffix="%" />
@@ -248,7 +248,7 @@ export function Pricing() {
 
                 <div className="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-xs">
                   {[
-                    { label: `Blank base + standard ring (300 pc tier)`, val: 6.9 },
+                    { label: `Blank base + standard ring (300 pc tier)`, val: 0.97 },
                     { label: `Leather: ${leather.name}`, val: leather.priceAdd },
                     { label: `Hardware: ${hardware.name}`, val: hardware.surcharge },
                     { label: `Logo: ${method === 'foil' ? 'Gold Foil' : method === 'deboss' ? 'Blind Deboss' : 'Screen Print'}`, val: methodAdd },
@@ -260,7 +260,7 @@ export function Pricing() {
                         {...flowProps}
                         value={row.val}
                         format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
-                        prefix="+¥"
+                        prefix="+$"
                         className="font-mono text-xs text-[#f3e6d0]"
                       />
                     </div>
@@ -281,15 +281,15 @@ export function Pricing() {
                       {...flowProps}
                       value={quote.total}
                       format={{ useGrouping: true, maximumFractionDigits: 0 }}
-                      prefix="¥"
+                      prefix="$"
                       className="font-serif text-4xl font-bold text-[#fbf3e4]"
                     />
-                    {quote.toolFee > 0 && <span className="text-xs text-brass-light">Incl. die ¥{quote.toolFee}</span>}
+                    {quote.toolFee > 0 && <span className="text-xs text-brass-light">Incl. die ${quote.toolFee}</span>}
                   </div>
                 </div>
 
                 <p className="mt-3 text-[11px] leading-relaxed text-[#9e8e7b]">
-                  * Ex-works reference price, taxes excluded, international freight not included; standard custom die waived at ≥2,000 pcs. Final price subject to the signed contract and pre-production sample.
+                  * All prices in USD. Ex-works reference price, taxes excluded, international freight not included; standard custom die waived at ≥2,000 pcs. Final price subject to the signed contract and pre-production sample.
                 </p>
 
                 <ShimmerButton
