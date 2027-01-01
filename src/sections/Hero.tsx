@@ -87,7 +87,7 @@ export function Hero() {
               shimmerWidth={110}
               className="mx-0 bg-linear-to-r from-transparent via-[#fff0c7] via-50% to-transparent text-xs font-medium tracking-widest text-[#ecd8b6]/85"
             >
-              7 天快速打样 · MOQ 300 件起 · 支持品牌专属刀模
+              7-day sampling · MOQ from 300 pcs · Brand-exclusive dies
             </AnimatedShinyText>
           </motion.div>
 
@@ -95,7 +95,7 @@ export function Hero() {
             <SplitText
               key={`l1-${replayKey}`}
               tag="h1"
-              text="以皮革的温度，"
+              text="Leather, with warmth."
               splitType="chars"
               trigger="load"
               mask
@@ -111,7 +111,7 @@ export function Hero() {
             <SplitText
               key={`l2-${replayKey}`}
               tag="h1"
-              text="为品牌刻下辨识度。"
+              text="A mark of your own."
               splitType="chars"
               trigger="load"
               mask
@@ -132,8 +132,8 @@ export function Hero() {
             transition={{ ...transition, delay: 0.25 }}
             className="mt-7 max-w-xl text-[15px] leading-[1.85] text-[#d8cab8] sm:text-base"
           >
-            素革工坊专注 <strong className="font-semibold text-[#fbf3e4]">PU 皮革钥匙扣与皮革饰品定制</strong>。
-            服务轻奢买手店、车企礼赠、文创 IP 与跨境品牌，从皮料选色、Logo 烫压到礼盒包装，一站式小单快反 OEM / ODM。
+            SUGE ATELIER specializes in <strong className="font-semibold text-[#fbf3e4]">custom PU leather keychains and leather accessories</strong>.
+            We serve premium concept stores, automotive gifting, cultural IP and cross-border brands — from leather color selection and logo stamping to gift-box packaging, one-stop low-MOQ OEM / ODM.
           </motion.p>
 
           <motion.div
@@ -151,7 +151,7 @@ export function Hero() {
               onClick={() => scrollTo('studio')}
             >
               <span className="flex items-center gap-2">
-                开始定制我的皮扣 <ArrowRight className="size-4" />
+                Start customizing <ArrowRight className="size-4" />
               </span>
             </ShimmerButton>
 
@@ -163,7 +163,7 @@ export function Hero() {
               className="h-13 border border-brass/40 px-6 backdrop-blur-md"
               onClick={() => scrollTo('pricing')}
             >
-              查看阶梯报价与 MOQ
+              View tiered pricing & MOQ
             </LiquidButton>
           </motion.div>
 
@@ -174,9 +174,9 @@ export function Hero() {
             className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-6"
           >
             {[
-              { icon: ShieldCheck, k: 'BSCI / RoHS', v: '环保水性 PU · 无溶剂异味' },
-              { icon: FileCheck2, k: 'ISO 9001 品控', v: 'SGS 色牢度 4 级以上' },
-              { icon: Truck, k: '全球交付', v: 'DDP 跨境包税 · FOB 港口' },
+              { icon: ShieldCheck, k: 'BSCI / RoHS', v: 'Water-based PU · low odor' },
+              { icon: FileCheck2, k: 'ISO 9001 QC', v: 'SGS colorfastness grade 4+' },
+              { icon: Truck, k: 'Global delivery', v: 'DDP · FOB port terms' },
             ].map((it) => (
               <div key={it.k} className="flex items-start gap-2.5">
                 <it.icon className="mt-0.5 size-4 shrink-0 text-brass-light" />
@@ -229,10 +229,10 @@ export function Hero() {
               <BorderBeam size={90} duration={7} colorFrom="#e7c88a" colorTo="#a95828" borderWidth={1.5} />
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold tracking-widest text-brass-light uppercase">Atelier Standard</span>
-                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300">现货皮料</span>
+                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300">In-stock leather</span>
               </div>
-              <div className="mt-2 font-serif text-lg font-bold text-[#fbf3e4]">干邑荔枝纹 × 拉丝黄铜</div>
-              <p className="mt-1 text-xs leading-relaxed text-[#c4b39c]">SG-PU-041 · 1.8mm 加厚复合 · 三遍手工油边</p>
+              <div className="mt-2 font-serif text-lg font-bold text-[#fbf3e4]">Cognac Lychee × Brushed Brass</div>
+              <p className="mt-1 text-xs leading-relaxed text-[#c4b39c]">SG-PU-041 · 1.8mm composite · 3× hand-painted edges</p>
             </motion.div>
 
             <motion.div
@@ -242,7 +242,7 @@ export function Hero() {
               className="absolute top-4 right-2 z-20 rounded-2xl border border-brass/30 bg-espresso/75 px-4 py-2.5 text-right backdrop-blur-md"
             >
               <div className="font-mono text-lg font-bold text-brass-light">MOQ 300</div>
-              <div className="text-[10px] tracking-wider text-[#cbb79d]">件起订 · 混色可谈</div>
+              <div className="text-[10px] tracking-wider text-[#cbb79d]">from · mixed colors OK</div>
             </motion.div>
           </div>
         </motion.div>

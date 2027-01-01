@@ -16,9 +16,9 @@ import { cn } from '@/lib/utils';
 type FilterId = 'all' | 'surface' | 'packing';
 
 const FILTERS: { id: FilterId; label: string }[] = [
-  { id: 'all', label: '全部工艺与包装' },
-  { id: 'surface', label: '皮面与车线工艺' },
-  { id: 'packing', label: '品牌包装与上架' },
+  { id: 'all', label: 'All crafts & packaging' },
+  { id: 'surface', label: 'Surface & stitching' },
+  { id: 'packing', label: 'Branding & packaging' },
 ];
 
 const PACKING_IDS = ['tag', 'card', 'box'];
@@ -63,7 +63,7 @@ export function Crafts() {
             <div className="text-xs font-semibold tracking-[0.24em] text-cognac uppercase">03 / Craft & Packaging</div>
             <SplitText
               tag="h2"
-              text="工艺加项与包装，像配单一样简单"
+              text="Crafts and packaging, as easy as ticking options"
               splitType="words, chars"
               trigger="view"
               effect="rise"
@@ -73,7 +73,7 @@ export function Crafts() {
               className="mt-2 font-serif text-3xl font-bold text-espresso sm:text-4xl lg:text-[44px]"
             />
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mocha sm:text-base">
-              开启开关即可叠加工艺，相邻卡片通过 Motion <code className="font-mono text-xs">layout</code> 平滑让位展开详情；切换分类时 RippleButton 的涟漪也同步使用全局贝塞尔曲线。
+              Toggle a craft to stack it on; adjacent cards make room for the details with Motion <code className="font-mono text-xs">layout</code>; switching categories also drives RippleButton&apos;s ripple with the global bezier.
             </p>
           </div>
 
@@ -182,8 +182,8 @@ export function Crafts() {
                                 </div>
                               ))}
                               <div className="flex items-center justify-between pt-1 text-[11px]">
-                                <span className="text-mocha">工艺起订量 {c.minMoq} 件</span>
-                                {c.leadAdd > 0 && <span className="text-cognac">交期 +{c.leadAdd} 天</span>}
+                                <span className="text-mocha">Craft MOQ {c.minMoq} pcs</span>
+                                {c.leadAdd > 0 && <span className="text-cognac">Lead time +{c.leadAdd} days</span>}
                               </div>
                             </div>
                           </motion.div>
@@ -201,7 +201,7 @@ export function Crafts() {
             <div className="sticky top-28 space-y-4">
               <div className="rounded-[28px] border border-[#e2d8c8] bg-[#fbf8f2] p-6 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-espresso">询价单就绪度</h3>
+                  <h3 className="text-sm font-bold text-espresso">RFQ readiness</h3>
                   <PackageCheck className="size-4 text-cognac" />
                 </div>
 
@@ -227,7 +227,7 @@ export function Crafts() {
                   </AnimatedCircularProgressBar>
 
                   <p className="mt-3 text-xs text-mocha">
-                    {readiness >= 90 ? '信息完整，可直接发送工厂核价' : readiness >= 60 ? '基础配置已就绪，补充样品盒更精准' : '建议完善 MOQ 与定制字样'}
+                    {readiness >= 90 ? 'Complete — ready to send to the factory for pricing' : readiness >= 60 ? 'Basics ready; add a sample box for a sharper quote' : 'Add MOQ and custom lettering for a better quote'}
                   </p>
                 </div>
 
@@ -246,11 +246,11 @@ export function Crafts() {
                     />
                   </div>
                   <div className="min-w-0 flex-1 text-xs">
-                    <div className="font-semibold text-espresso">已选 {crafts.length} 项附加工艺</div>
-                    <div className="mt-1 text-mocha">当前 MOQ 达标贡献 {moqScore}/40 分</div>
+                    <div className="font-semibold text-espresso">{crafts.length} extra crafts selected</div>
+                    <div className="mt-1 text-mocha">MOQ contribution {moqScore}/40</div>
                     {customDie && (
                       <div className="mt-1 font-medium text-cognac">
-                        私模刀模 {quote.toolFee === 0 ? '已免费' : '¥380'}
+                         Custom die {quote.toolFee === 0 ? 'free' : '¥380'}
                       </div>
                     )}
                   </div>
@@ -259,13 +259,13 @@ export function Crafts() {
                 {/* Custom die switch */}
                 <div className="mt-4 flex items-center justify-between rounded-2xl border border-[#e6ddd0] bg-white/70 px-3.5 py-3">
                   <div className="text-xs">
-                    <div className="font-semibold text-espresso">开私模专属刀模</div>
-                    <div className="mt-0.5 text-[11px] text-mocha">¥380 · ≥2,000 件自动减免</div>
+                    <div className="font-semibold text-espresso">Custom exclusive die</div>
+                    <div className="mt-0.5 text-[11px] text-mocha">¥380 · waived at ≥2,000 pcs</div>
                   </div>
                   <Switch
                     checked={customDie}
                     onCheckedChange={setCustomDie}
-                    aria-label="开私模专属刀模"
+                    aria-label="Custom exclusive die"
                     style={{ transitionProperty: 'background-color', transitionDuration: '0.32s', transitionTimingFunction: css }}
                     className={cn(
                       'flex h-7 w-12 cursor-pointer items-center rounded-full p-0.5',
@@ -289,14 +289,14 @@ export function Crafts() {
                     onClick={() => crafts.forEach((id) => toggleCraft(id, false))}
                     className="h-10 px-4 text-xs"
                   >
-                    <Trash2 className="size-3.5" /> 清空附加项
+                    <Trash2 className="size-3.5" /> Clear add-ons
                   </LiquidButton>
                   <button
                     type="button"
                     onClick={() => document.getElementById('rfq')?.scrollIntoView({ behavior: 'smooth' })}
                     className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-cognac hover:underline"
                   >
-                    <Sparkles className="size-3.5" /> 写入询价单 →
+                    <Sparkles className="size-3.5" /> Add to RFQ →
                   </button>
                 </div>
               </div>

@@ -1,37 +1,37 @@
-# 素革工坊 SUGE ATELIER · B2B 定制站
+# SUGE ATELIER · B2B Custom Leather Goods
 
-PU 皮革钥匙扣与皮革饰品定制的 B2B 官网，含实时定制工作台、阶梯报价、工艺选项、样品优先级排序与询价单生成。
+B2B storefront for custom PU leather keychains and leather accessories, with a live configurator, tiered pricing, craft options, sample prioritization and an RFQ generator.
 
-## 技术栈
+## Stack
 
 - React 19 + TypeScript + Vite
 - Tailwind CSS v4
-- 动效：Motion、NumberFlow、dnd-kit、liquid-glass-react、Animate UI、Magic UI、React Bits、bezier-easing
+- Motion: Motion, NumberFlow, dnd-kit, liquid-glass-react, Animate UI, Magic UI, React Bits, bezier-easing
 
-## 本地开发
+## Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-## 构建
+## Build
 
 ```bash
 npm run build
 ```
 
-输出到 `dist/`。
+Output goes to `dist/`.
 
-## 部署
+## Deployment
 
-线上地址：**https://oneshine.cv**（含 `www.oneshine.cv`）
+Live at **https://oneshine.cv** (also `www.oneshine.cv`).
 
-站点通过 Cloudflare Workers 静态资源部署，绑定自定义域名（配置见 `wrangler.jsonc`）。
+The site is deployed as Cloudflare Workers static assets with a custom domain (see `wrangler.jsonc`):
 
 ```bash
 npm run build
 npx wrangler deploy
 ```
 
-GitHub 仓库：`https://github.com/ljcheng1988/oneshine-site`
+GitHub repository: `https://github.com/ljcheng1988/oneshine-site`

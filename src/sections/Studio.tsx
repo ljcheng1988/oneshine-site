@@ -67,7 +67,7 @@ export function Studio() {
             <div className="text-xs font-semibold tracking-[0.24em] text-cognac uppercase">01 / Live Atelier</div>
             <SplitText
               tag="h2"
-              text="定制工作台 · 所见即所得"
+              text="Configuration Studio · Live preview"
               splitType="words, chars"
               trigger="view"
               effect="rise"
@@ -78,16 +78,16 @@ export function Studio() {
               className="mt-2 font-serif text-3xl font-bold text-espresso sm:text-4xl lg:text-[44px]"
             />
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mocha sm:text-base">
-              切换廓形、皮料、五金与 Logo 工艺，左侧皮牌实时渲染车线、油边与金属光泽。悬停预览区可用「材质透镜」近距离检视皮纹与规格。
+              Switch silhouette, leather, hardware and logo method; the tag on the left renders stitching, edge paint and metal sheen in real time. Hover the preview to inspect grain and specs up close with the material lens.
             </p>
           </div>
           <div className="flex items-center gap-3 self-start rounded-full border border-[#dfd4c4] bg-[#fbf8f2] px-4 py-2.5 shadow-sm md:self-auto">
             <ScanSearch className="size-4 text-cognac" />
-            <span className="text-xs font-medium text-espresso">材质透镜跟随指针</span>
+            <span className="text-xs font-medium text-espresso">Material lens follows pointer</span>
             <Switch
               checked={followPointer}
               onCheckedChange={setFollowPointer}
-              aria-label="材质透镜跟随指针"
+              aria-label="Material lens follows pointer"
               className={cn(
                 'flex h-6 w-11 cursor-pointer items-center rounded-full p-0.5 data-[checked]:bg-cognac data-[unchecked]:bg-[#d8ccbc]',
                 followPointer && 'bg-cognac',
@@ -181,7 +181,7 @@ export function Studio() {
                             </div>
                             <div className="mt-1 text-[10px] text-mocha">{leather.finish}</div>
                             <div className="mt-1 flex items-center justify-between text-[10px] font-medium text-cognac">
-                              <span>1.8mm · 水性 PU</span>
+                              <span>1.8mm · water-based PU</span>
                               <span className="font-mono">+¥{leather.priceAdd.toFixed(2)}</span>
                             </div>
                           </div>
@@ -194,13 +194,13 @@ export function Studio() {
                 {/* Bottom bar */}
                 <div className="absolute inset-x-4 bottom-4 z-10 flex items-center justify-between rounded-2xl border border-[#e3d8c7] bg-[#fbf8f2]/90 px-4 py-2.5 text-xs backdrop-blur-md">
                   <span className="font-medium text-espresso">{hardware.name} · {hardware.saltSpray}</span>
-                  <span className="font-mono font-semibold text-cognac">预估 {quote.leadDays} 天</span>
+                  <span className="font-mono font-semibold text-cognac">Est. {quote.leadDays} days</span>
                 </div>
               </div>
 
               <p className="mt-3 flex items-center gap-2 px-1 text-xs text-mocha">
                 <Sparkles className="size-3.5 text-brass" />
-                提示：Lens 卡片用 <code className="rounded bg-black/5 px-1 font-mono text-[11px]">position:absolute + 外层 motion 位移</code> 避免与 LiquidGlass 内置 transform 冲突。
+                Tip: the lens card uses <code className="rounded bg-black/5 px-1 font-mono text-[11px]">position:absolute + outer motion transform</code> to avoid clashing with LiquidGlass&apos;s built-in transform.
               </p>
             </div>
           </div>
@@ -212,9 +212,9 @@ export function Studio() {
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="flex items-center gap-2.5 text-base font-bold text-espresso">
                   <span className="grid size-6 place-items-center rounded-full bg-cognac/12 text-xs font-bold text-cognac">1</span>
-                  刀模廓形 <span className="text-xs font-normal text-mocha">4 款常备刀模免刀模费</span>
+                  Cutting die silhouette <span className="text-xs font-normal text-mocha">4 stock dies, die fee waived</span>
                 </h3>
-                {silhouette.moq > 300 && <span className="text-xs text-cognac">此款起订量 500 件</span>}
+                {silhouette.moq > 300 && <span className="text-xs text-cognac">MOQ 500 pcs for this shape</span>}
               </div>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {SILHOUETTES.map((s) => {
@@ -264,7 +264,7 @@ export function Studio() {
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="flex items-center gap-2.5 text-base font-bold text-espresso">
                   <span className="grid size-6 place-items-center rounded-full bg-cognac/12 text-xs font-bold text-cognac">2</span>
-                  PU 皮料色卡 <span className="text-xs font-normal text-mocha">8 款现货常备 · 可 Pantone 专色定制</span>
+                  PU leather swatches <span className="text-xs font-normal text-mocha">8 colors in stock · Pantone matching available</span>
                 </h3>
                 <Palette className="size-4 text-mocha" />
               </div>
@@ -304,7 +304,7 @@ export function Studio() {
                         <div className="mt-3 text-sm font-semibold text-espresso">{c.name}</div>
                         <div className="mt-0.5 font-mono text-[10px] text-mocha">{c.code}</div>
                         <div className="mt-1.5 text-[11px] font-medium text-cognac">
-                          {c.priceAdd === 0 ? '基准色 · +¥0.00' : `特调色 +¥${c.priceAdd.toFixed(2)}`}
+                          {c.priceAdd === 0 ? 'Base color · +¥0.00' : `Custom color +¥${c.priceAdd.toFixed(2)}`}
                         </div>
                       </button>
                     </MagicCard>
@@ -317,7 +317,7 @@ export function Studio() {
             <div className="rounded-3xl border border-[#e2d8c8] bg-[#fbf8f2] p-6 shadow-sm">
               <h3 className="mb-4 flex items-center gap-2.5 text-base font-bold text-espresso">
                 <span className="grid size-6 place-items-center rounded-full bg-cognac/12 text-xs font-bold text-cognac">3</span>
-                五金电镀与扣具
+                Hardware plating & findings
               </h3>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {HARDWARE.map((h) => {
@@ -354,9 +354,9 @@ export function Studio() {
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="flex items-center gap-2.5 text-base font-bold text-espresso">
                   <span className="grid size-6 place-items-center rounded-full bg-cognac/12 text-xs font-bold text-cognac">4</span>
-                  Logo 烙印工艺与字样
+                  Logo method & lettering
                 </h3>
-                <span className="text-xs text-mocha">支持来稿 AI / CDR / PDF 矢量文件</span>
+                <span className="text-xs text-mocha">Artwork accepted: AI / CDR / PDF vector files</span>
               </div>
 
               <div className="grid grid-cols-3 gap-2 rounded-2xl bg-[#eee6d9] p-1.5">
@@ -381,7 +381,7 @@ export function Studio() {
                       )}
                       <span className="relative z-10 block">{m.name}</span>
                       <span className={cn('relative z-10 mt-0.5 block font-mono text-[10px] font-normal', active ? 'text-brass-light' : 'text-mocha/80')}>
-                        +¥{m.surcharge.toFixed(2)}/件
+                        +¥{m.surcharge.toFixed(2)} / pc
                       </span>
                     </button>
                   );
@@ -394,12 +394,12 @@ export function Studio() {
 
               <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <label className="relative flex-1">
-                  <span className="sr-only">Logo 文字</span>
+                  <span className="sr-only">Logo text</span>
                   <input
                     value={logoText}
                     maxLength={12}
                     onChange={(e) => setLogoText(e.target.value.toUpperCase())}
-                    placeholder="输入品牌字样 (如 SUGE)"
+                    placeholder="Enter brand lettering (e.g. SUGE)"
                     className="h-12 w-full rounded-xl border border-[#d9cbb8] bg-white px-4 pr-16 font-serif text-lg font-bold tracking-[0.2em] text-espresso uppercase outline-none transition-shadow focus:border-cognac focus:ring-3 focus:ring-cognac/15"
                   />
                   <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-mono text-[11px] text-mocha">

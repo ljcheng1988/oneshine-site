@@ -26,9 +26,9 @@ interface AsyncButtonProps {
 
 export function AsyncButton({
   status = 'idle',
-  idleText = '生成专属询价单',
-  loadingText = '正在核算刀模与阶梯价…',
-  successText = '询价单已生成',
+  idleText = 'Generate RFQ',
+  loadingText = 'Calculating die & tier pricing…',
+  successText = 'RFQ generated',
   onClick,
   disabled,
   className,

@@ -121,7 +121,7 @@ export function KeychainArt({
       viewBox={compact ? '20 30 380 390' : '0 10 420 440'}
       className={className}
       role="img"
-      aria-label={`${sil.name}钥匙扣预览，${methodInfo.name}，文字 ${cleanLogo}`}
+      aria-label={`${sil.name} keychain preview, ${methodInfo.name}, lettering ${cleanLogo}`}
     >
       <defs>
         <linearGradient id={metalId} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -491,7 +491,7 @@ export function SampleThumb({ item }: { item: { shape: ShapeId; colorHex: string
   const d = buildTagPath(110, 128, w * scale, h * scale, rxt * scale, ryt * scale, rxb * scale, ryb * scale);
   const stitch = buildTagPath(110, 128, w * scale, h * scale, rxt * scale, ryt * scale, rxb * scale, ryb * scale, 9);
   const metal =
-    item.craftTag.includes('镍') || item.craftTag.includes('黑') ? '#5a6068' : item.craftTag.includes('香槟') ? '#d7b566' : '#c19448';
+    /nickel|black|silver|gunmetal/i.test(item.craftTag) ? '#5a6068' : /gold|champagne/i.test(item.craftTag) ? '#d7b566' : '#c19448';
 
   return (
     <svg viewBox="0 0 220 240" className="h-full w-full">

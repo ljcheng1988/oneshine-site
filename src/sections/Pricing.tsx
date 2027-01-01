@@ -20,6 +20,7 @@ export function Pricing() {
   const fillPct = Math.min(100, Math.max(0, ((Math.min(qty, 10000) - 100) / (10000 - 100)) * 100));
 
   const flowProps = {
+    locales: 'en-US',
     transformTiming: flowTransform,
     spinTiming: flowSpin,
     opacityTiming: flowOpacity,
@@ -33,7 +34,7 @@ export function Pricing() {
             <div className="text-xs font-semibold tracking-[0.24em] text-cognac uppercase">02 / Tiered MOQ & Pricing</div>
             <SplitText
               tag="h2"
-              text="阶梯报价透明，拒绝隐形起订量"
+              text="Transparent tiered pricing, no hidden minimums"
               splitType="words, chars"
               trigger="view"
               effect="rise"
@@ -43,11 +44,11 @@ export function Pricing() {
               className="mt-2 font-serif text-3xl font-bold text-espresso sm:text-4xl lg:text-[44px]"
             />
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mocha sm:text-base">
-              所有档位基于当前选定的皮料、五金与工艺实时核算。拖动数量滑块，观察单价与总价随档位阶梯平滑滚动。
+              Every tier is calculated live from your selected leather, hardware and crafts. Drag the quantity slider and watch unit price and total roll smoothly across tiers.
             </p>
           </div>
           <div className="inline-flex items-center gap-2 self-start rounded-full bg-white/60 px-4 py-2 text-xs text-mocha ring-1 ring-[#d9cbb6]">
-            <Info className="size-3.5 text-cognac" /> 数字滚动已接入 bezier-easing 曲线
+            <Info className="size-3.5 text-cognac" /> Rolling numbers driven by the bezier-easing curve
           </div>
         </div>
 
@@ -59,7 +60,7 @@ export function Pricing() {
               <div className="rounded-[28px] border border-[#d9cbb6] bg-[#fbf8f2] p-6 shadow-sm sm:p-8">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div>
-                    <div className="text-xs font-semibold tracking-wider text-mocha uppercase">采购数量 (PCS)</div>
+                    <div className="text-xs font-semibold tracking-wider text-mocha uppercase">Order quantity (PCS)</div>
                     <div className="mt-2 flex items-baseline gap-2">
                       <NumberFlow
                         {...flowProps}
@@ -67,7 +68,7 @@ export function Pricing() {
                         format={{ useGrouping: true }}
                         className="font-serif text-5xl font-bold text-espresso sm:text-6xl"
                       />
-                      <span className="text-sm font-medium text-mocha">件</span>
+                      <span className="text-sm font-medium text-mocha">pcs</span>
                     </div>
                   </div>
 
@@ -97,7 +98,7 @@ export function Pricing() {
                     max={10000}
                     step={50}
                     value={Math.min(qty, 10000)}
-                    aria-label="采购数量滑块"
+                    aria-label="Order quantity slider"
                     onChange={(e) => setQty(Number(e.target.value))}
                     className="atelier-range w-full"
                     style={{ '--fill': `${fillPct}%` } as React.CSSProperties}
@@ -115,7 +116,7 @@ export function Pricing() {
                 {qty < quote.moq ? (
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300/70 bg-amber-50 px-4 py-3 text-xs text-amber-900">
                     <span>
-                      当前配置最低起订量为 <strong className="font-mono">{quote.moq}</strong> 件（受刀模/特殊工艺限制）
+                      Current MOQ is <strong className="font-mono">{quote.moq}</strong> pcs (set by die / specialty crafts)
                     </span>
                     <RippleButton
                       rippleColor="#a95828"
@@ -123,18 +124,18 @@ export function Pricing() {
                       onClick={() => setQty(quote.moq)}
                       className="h-8 rounded-full bg-amber-900 px-3.5 text-xs font-semibold text-amber-50 hover:bg-amber-800"
                     >
-                      按 MOQ 报价
+                      Quote at MOQ
                     </RippleButton>
                   </div>
                 ) : (
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#eef3ea] px-4 py-3 text-xs text-[#345237]">
                     <span className="flex items-center gap-2">
                       <Check className="size-4" strokeWidth={2.6} />
-                      已达起订量（MOQ {quote.moq} 件） · 当前档位：{quote.tier.label}
+                      MOQ met ({quote.moq} pcs) · Current tier: {quote.tier.label}
                     </span>
                     {quote.nextTierLabel && (
                       <span className="font-medium">
-                        再加 <strong className="font-mono">{quote.toNextTier.toLocaleString()}</strong> 件升级「{quote.nextTierLabel}」
+                        Add <strong className="font-mono">{quote.toNextTier.toLocaleString('en-US')}</strong> pcs to unlock “{quote.nextTierLabel}”
                       </span>
                     )}
                   </div>
@@ -147,7 +148,7 @@ export function Pricing() {
                   const active = quote.tier.id === t.id;
                   const tierUnit = Math.round(quote.baseAt300 * t.discount * 100) / 100;
                   const rangeLabel =
-                    t.id === 'oem' ? `${t.min.toLocaleString()}+ 件` : `${t.min.toLocaleString()} – ${t.max.toLocaleString()} 件`;
+                    t.id === 'oem' ? `${t.min.toLocaleString('en-US')}+ pcs` : `${t.min.toLocaleString('en-US')} – ${t.max.toLocaleString('en-US')} pcs`;
 
                   return (
                     <motion.button
@@ -181,7 +182,7 @@ export function Pricing() {
                             active ? 'bg-cognac text-white' : 'bg-[#ece2d3] text-mocha',
                           )}
                         >
-                          {t.discount === 1 ? '原价' : `省 ${Math.round((1 - t.discount) * 100)}%`}
+                          {t.discount === 1 ? 'List price' : `Save ${Math.round((1 - t.discount) * 100)}%`}
                         </span>
                       </div>
 
@@ -193,12 +194,12 @@ export function Pricing() {
                           prefix="¥"
                           className={cn('font-serif text-3xl font-bold', active ? 'text-cognac' : 'text-espresso')}
                         />
-                        <span className="text-xs text-mocha">/ 件</span>
+                        <span className="text-xs text-mocha">/ pc</span>
                       </div>
 
                       <ul className="mt-4 w-full space-y-1.5 text-xs text-mocha">
                         <li className="flex items-center gap-1.5">
-                          <Check className="size-3 text-cognac" /> 大货交期约 {t.leadDays} 天起
+                          <Check className="size-3 text-cognac" /> Bulk lead time from {t.leadDays} days
                         </li>
                         {t.perks.slice(0, 2).map((p) => (
                           <li key={p} className="flex items-start gap-1.5 leading-snug">
@@ -225,7 +226,7 @@ export function Pricing() {
                 </div>
 
                 <div className="mt-6">
-                  <div className="text-xs text-[#b9a892]">预估出厂单价（基于 {logoText || 'SUGE'} 定制）</div>
+                  <div className="text-xs text-[#b9a892]">Estimated ex-works unit price (customized with {logoText || 'SUGE'})</div>
                   <div className="mt-2 flex items-baseline gap-2">
                     <NumberFlow
                       {...flowProps}
@@ -234,10 +235,10 @@ export function Pricing() {
                       prefix="¥"
                       className="font-serif text-6xl font-bold tracking-tight text-brass-light"
                     />
-                    <span className="text-sm text-[#b9a892]">/ 件</span>
+                    <span className="text-sm text-[#b9a892]">/ pc</span>
                   </div>
                   <div className="mt-2 flex items-center gap-2 text-xs text-[#b9a892]">
-                    <span>同类市场零售参考 ¥{SAMPLE_RETAIL_UNIT.toFixed(2)}</span>
+                    <span>Comparable retail reference ¥{SAMPLE_RETAIL_UNIT.toFixed(2)}</span>
                     <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
                       <TrendingDown className="size-3" />
                       <NumberFlow {...flowProps} value={quote.savingPct} format={{ maximumFractionDigits: 1 }} suffix="%" />
@@ -247,11 +248,11 @@ export function Pricing() {
 
                 <div className="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-xs">
                   {[
-                    { label: `基础素胚 + 标准挂环 (300件档)`, val: 6.9 },
-                    { label: `皮料：${leather.name}`, val: leather.priceAdd },
-                    { label: `五金：${hardware.name}`, val: hardware.surcharge },
-                    { label: `Logo：${method === 'foil' ? '黄铜烫金' : method === 'deboss' ? '盲压凹印' : '单色丝印'}`, val: methodAdd },
-                    { label: `附加工艺 (${quote.enabledCrafts.length} 项)`, val: quote.craftAdd },
+                    { label: `Blank base + standard ring (300 pc tier)`, val: 6.9 },
+                    { label: `Leather: ${leather.name}`, val: leather.priceAdd },
+                    { label: `Hardware: ${hardware.name}`, val: hardware.surcharge },
+                    { label: `Logo: ${method === 'foil' ? 'Gold Foil' : method === 'deboss' ? 'Blind Deboss' : 'Screen Print'}`, val: methodAdd },
+                    { label: `Extra crafts (${quote.enabledCrafts.length})`, val: quote.craftAdd },
                   ].map((row) => (
                     <div key={row.label} className="flex items-center justify-between text-[#d8cab8]">
                       <span>{row.label}</span>
@@ -265,15 +266,15 @@ export function Pricing() {
                     </div>
                   ))}
                   <div className="flex items-center justify-between pt-1 text-brass-light">
-                    <span>批量阶梯折扣 ({quote.tier.label})</span>
+                    <span>Volume tier discount ({quote.tier.label})</span>
                     <span className="font-mono font-semibold">-{quote.discountOff}%</span>
                   </div>
                 </div>
 
                 <div className="mt-6 rounded-2xl bg-white/[0.05] p-4 ring-1 ring-white/10">
                   <div className="flex items-center justify-between text-xs text-[#cbb79d]">
-                    <span>预估货款合计（{qty.toLocaleString()} 件）</span>
-                    <span>交期约 {quote.leadDays} 天</span>
+                    <span>Estimated goods total ({qty.toLocaleString('en-US')} pcs)</span>
+                    <span>Lead time ~{quote.leadDays} days</span>
                   </div>
                   <div className="mt-2 flex items-baseline justify-between">
                     <NumberFlow
@@ -283,12 +284,12 @@ export function Pricing() {
                       prefix="¥"
                       className="font-serif text-4xl font-bold text-[#fbf3e4]"
                     />
-                    {quote.toolFee > 0 && <span className="text-xs text-brass-light">含刀模 ¥{quote.toolFee}</span>}
+                    {quote.toolFee > 0 && <span className="text-xs text-brass-light">Incl. die ¥{quote.toolFee}</span>}
                   </div>
                 </div>
 
                 <p className="mt-3 text-[11px] leading-relaxed text-[#9e8e7b]">
-                  * 报价为未税出厂参考价，不含国际运费；≥2,000 件免标准私模刀模费。最终价格以纸质合同与产前样确认为准。
+                  * Ex-works reference price, taxes excluded, international freight not included; standard custom die waived at ≥2,000 pcs. Final price subject to the signed contract and pre-production sample.
                 </p>
 
                 <ShimmerButton
@@ -299,7 +300,7 @@ export function Pricing() {
                   onClick={() => document.getElementById('rfq')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   <span className="flex w-full items-center justify-center gap-2">
-                    带上此配置去询价 <ArrowRight className="size-4" />
+                    Take this configuration to RFQ <ArrowRight className="size-4" />
                   </span>
                 </ShimmerButton>
                 <p className="mt-3 text-center text-[10px] text-[#9e8e7b]">

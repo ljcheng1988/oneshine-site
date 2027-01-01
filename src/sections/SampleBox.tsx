@@ -67,7 +67,7 @@ function SortableSampleCard({ item, index }: { item: SampleItem; index: number }
           type="button"
           {...attributes}
           {...listeners}
-          aria-label={`拖拽排序 ${item.title}`}
+          aria-label={`Drag to reorder ${item.title}`}
           className="flex size-11 cursor-grab touch-none flex-col items-center justify-center rounded-2xl text-mocha transition-colors hover:bg-cognac/10 hover:text-cognac active:cursor-grabbing"
         >
           <GripVertical className="size-5" />
@@ -85,7 +85,7 @@ function SortableSampleCard({ item, index }: { item: SampleItem; index: number }
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-[10px] font-semibold tracking-wider text-cognac">{item.sku}</span>
           <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-2 py-0.5 text-[10px] text-mocha">
-            <Timer className="size-2.5" /> {item.leadDays} 天出样
+            <Timer className="size-2.5" /> {item.leadDays} days to sample
           </span>
         </div>
         <h3 className="mt-1 text-sm font-bold text-espresso sm:text-base">{item.title}</h3>
@@ -98,7 +98,7 @@ function SortableSampleCard({ item, index }: { item: SampleItem; index: number }
       <div className="flex shrink-0 flex-col items-end gap-2">
         <div className="font-mono text-sm font-bold text-espresso">
           ¥{item.price}
-          <span className="text-[10px] font-normal text-mocha">/款</span>
+          <span className="text-[10px] font-normal text-mocha">/ style</span>
         </div>
         <RippleButton
           rippleColor={item.enabled ? '#3c5a3f' : '#a95828'}
@@ -113,10 +113,10 @@ function SortableSampleCard({ item, index }: { item: SampleItem; index: number }
           <span className="flex items-center gap-1">
             {item.enabled ? (
               <>
-                <Check className="size-3" /> 已入盒
+                <Check className="size-3" /> In box
               </>
             ) : (
-              '+ 加入'
+              '+ Add'
             )}
           </span>
         </RippleButton>
@@ -137,7 +137,7 @@ function OverlayCard({ item }: { item: SampleItem }) {
       <div className="min-w-0 flex-1">
         <div className="font-mono text-[10px] font-semibold text-cognac">{item.sku}</div>
         <div className="text-sm font-bold text-espresso sm:text-base">{item.title}</div>
-        <div className="text-xs text-mocha">松手落位 · 顺序将写入打样优先级</div>
+        <div className="text-xs text-mocha">Drop to settle · order feeds sampling priority</div>
       </div>
     </div>
   );
@@ -194,7 +194,7 @@ export function SampleBox() {
             <div className="text-xs font-semibold tracking-[0.24em] text-cognac uppercase">04 / Sample Priority Box</div>
             <SplitText
               tag="h2"
-              text="样品优先盒 · 排出打样优先级"
+              text="Sample Box · Rank your sampling priority"
               splitType="words, chars"
               trigger="view"
               effect="rise"
@@ -204,7 +204,7 @@ export function SampleBox() {
               className="mt-2 font-serif text-3xl font-bold text-espresso sm:text-4xl lg:text-[44px]"
             />
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mocha sm:text-base">
-              B 端采购常一次测试多款材质与工艺。拖拽左侧卡片调整打样先后顺序（支持鼠标、触控与键盘方向键），排在前面的款式优先上产线打样。
+              Buyers often test several materials and crafts at once. Drag the cards on the left to set sampling order (mouse, touch and keyboard arrows supported); items at the top go to the line first.
             </p>
           </div>
 
@@ -216,7 +216,7 @@ export function SampleBox() {
               className="h-10 rounded-full border border-[#d5c6b1] bg-[#fbf8f2] px-4 text-xs font-semibold text-espresso"
             >
               <span className="flex items-center gap-1.5">
-                <Zap className="size-3.5 text-cognac" /> 打样最快优先
+                <Zap className="size-3.5 text-cognac" /> Fastest sampling first
               </span>
             </RippleButton>
             <RippleButton
@@ -226,7 +226,7 @@ export function SampleBox() {
               className="h-10 rounded-full border border-[#d5c6b1] bg-[#fbf8f2] px-4 text-xs font-semibold text-espresso"
             >
               <span className="flex items-center gap-1.5">
-                <ArrowDownUp className="size-3.5 text-cognac" /> 价格从低到高
+                <ArrowDownUp className="size-3.5 text-cognac" /> Lowest price first
               </span>
             </RippleButton>
           </div>
@@ -255,7 +255,7 @@ export function SampleBox() {
             <DragOverlayPortal activeItem={activeItem} />
 
             <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 px-2 text-xs text-mocha">
-              <span>键盘操作：聚焦拖拽手柄后按 <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] ring-1 ring-[#d5c6b1]">Space</kbd> 拾起，方向键移动，再按空格放下。</span>
+              <span>Keyboard: focus a drag handle, press <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] ring-1 ring-[#d5c6b1]">Space</kbd> to pick up, arrow keys to move, Space again to drop.</span>
             </p>
           </div>
 
@@ -264,31 +264,31 @@ export function SampleBox() {
             <div className="sticky top-28 rounded-[28px] border border-[#dcd0be] bg-[#fbf8f2] p-6 shadow-sm">
               <div className="flex items-center justify-between">
                 <h3 className="flex items-center gap-2 text-sm font-bold text-espresso">
-                  <Package className="size-4 text-cognac" /> 样品盒清单与顺位
+                  <Package className="size-4 text-cognac" /> Sample box contents & ranking
                 </h3>
                 <button
                   type="button"
                   onClick={enableAll}
                   className="cursor-pointer text-xs font-medium text-cognac hover:underline"
                 >
-                  全选
+                  Select all
                 </button>
               </div>
 
               <div className="mt-5 grid grid-cols-2 gap-3">
                 <div className="rounded-2xl bg-[#f4efe7] p-3.5">
-                  <div className="text-[11px] text-mocha">入盒款式</div>
+                  <div className="text-[11px] text-mocha">Styles in box</div>
                   <div className="mt-1 font-serif text-2xl font-bold text-espresso">
                     <NumberFlow
                       value={activeSampleItems.length}
-                      suffix=" 款"
+                      suffix=" styles"
                       transformTiming={flowTransform}
                       spinTiming={flowSpin}
                     />
                   </div>
                 </div>
                 <div className="rounded-2xl bg-[#f4efe7] p-3.5">
-                  <div className="text-[11px] text-mocha">样品费合计</div>
+                  <div className="text-[11px] text-mocha">Sample fees total</div>
                   <NumberFlow
                     value={sampleTotal}
                     prefix="¥"
@@ -323,18 +323,18 @@ export function SampleBox() {
                 </AnimatePresence>
                 {activeSampleItems.length === 0 && (
                   <div className="rounded-xl border border-dashed border-[#d5c6b1] py-6 text-center text-xs text-mocha">
-                    样品盒为空，点击左侧「+ 加入」选择样品
+                    Sample box is empty. Click “+ Add” on the left to choose samples.
                   </div>
                 )}
               </div>
 
               <div className="mt-5 rounded-2xl bg-espresso p-4 text-xs text-[#e8dccb]">
                 <div className="flex items-center justify-between">
-                  <span className="text-[#cbb79d]">并行开样最快交付</span>
-                  <span className="font-mono text-base font-bold text-brass-light">{maxLeadDays} 天</span>
+                  <span className="text-[#cbb79d]">Fastest parallel sampling</span>
+                  <span className="font-mono text-base font-bold text-brass-light">{maxLeadDays} days</span>
                 </div>
                 <p className="mt-2 text-[11px] leading-relaxed text-[#a89987]">
-                  多款并行开样，总周期取最长单品而非累加。大货下单后样品费可全额抵扣货款。排序缓动：{css}
+                  Styles are sampled in parallel, so the total is the longest single item, not the sum. Sample fees are fully credited against a bulk order. Reorder easing: {css}
                 </p>
               </div>
             </div>

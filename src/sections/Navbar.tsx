@@ -6,11 +6,11 @@ import { useEasing } from '@/lib/easing';
 import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
-  { id: 'studio', label: '定制工作台' },
-  { id: 'pricing', label: '阶梯报价' },
-  { id: 'crafts', label: '工艺包装' },
-  { id: 'samples', label: '样品优先盒' },
-  { id: 'rfq', label: '询价单' },
+  { id: 'studio', label: 'Configurator' },
+  { id: 'pricing', label: 'Tiered Pricing' },
+  { id: 'crafts', label: 'Crafts & Packaging' },
+  { id: 'samples', label: 'Sample Box' },
+  { id: 'rfq', label: 'Request a Quote' },
 ];
 
 export function Navbar() {
@@ -65,12 +65,12 @@ export function Navbar() {
                   S
                 </span>
                 <span className="hidden leading-tight sm:block">
-                  <span className="block text-[13px] font-bold tracking-wider">素革工坊</span>
-                  <span className="block font-mono text-[9px] tracking-[0.16em] text-mocha">SUGE ATELIER</span>
+                  <span className="block text-[13px] font-bold tracking-wider">SUGE ATELIER</span>
+                  <span className="block font-mono text-[9px] tracking-[0.16em] text-mocha">CUSTOM LEATHER GOODS</span>
                 </span>
               </button>
 
-              <nav className="hidden items-center gap-0.5 md:flex" aria-label="主导航">
+              <nav className="hidden items-center gap-0.5 md:flex" aria-label="Main navigation">
                 {NAV_ITEMS.map((item) => {
                   const isActive = active === item.id;
                   return (
@@ -101,12 +101,12 @@ export function Navbar() {
                 onClick={() => goTo('rfq')}
                 className="ml-auto hidden cursor-pointer items-center gap-1 rounded-full bg-cognac px-4 py-2 text-xs font-semibold text-[#fff8ee] transition-colors hover:bg-cognac-deep sm:inline-flex"
               >
-                获取报价 <ArrowUpRight className="size-3.5" />
+                Get a Quote <ArrowUpRight className="size-3.5" />
               </button>
 
               <button
                 type="button"
-                aria-label={mobileOpen ? '关闭导航菜单' : '打开导航菜单'}
+                aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 onClick={() => setMobileOpen((v) => !v)}
                 className="ml-auto grid size-9 cursor-pointer place-items-center rounded-full text-espresso hover:bg-black/5 md:hidden"
               >

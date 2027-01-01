@@ -139,16 +139,16 @@ export function EasingLab() {
         whileHover={{ y: -3 }}
         whileTap={{ scale: 0.96 }}
         transition={transition}
-        aria-label="打开动效与缓动中枢"
+        aria-label="Open motion & easing hub"
         className="fixed right-4 bottom-4 z-40 flex cursor-pointer items-center gap-2.5 rounded-full border border-brass/40 bg-espresso/95 py-2.5 pr-4 pl-2.5 text-[#f6efe4] shadow-[0_12px_36px_-8px_rgba(28,20,15,0.55)] backdrop-blur-md sm:right-6 sm:bottom-6"
       >
         <span className="grid size-8 place-items-center rounded-full bg-brass/20 text-brass-light">
           <SlidersHorizontal className="size-4" />
         </span>
         <span className="text-left leading-tight">
-          <span className="block text-xs font-semibold tracking-wide">缓动中枢</span>
+          <span className="block text-xs font-semibold tracking-wide">Easing Hub</span>
           <span className="block font-mono text-[10px] text-[#cbb79d]">
-            {presetId === 'custom' ? '自定义曲线' : PRESETS[presetId].name}
+            {presetId === 'custom' ? 'Custom curve' : PRESETS[presetId].name}
           </span>
         </span>
         <CurveMini points={points} className="h-8 w-10 rounded bg-white/5" />
@@ -170,7 +170,7 @@ export function EasingLab() {
               key="panel"
               role="dialog"
               aria-modal="true"
-              aria-label="动效与缓动中枢"
+              aria-label="Motion & easing hub"
               initial={{ x: '104%' }}
               animate={{ x: 0 }}
               exit={{ x: '104%' }}
@@ -183,15 +183,15 @@ export function EasingLab() {
                   <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-cognac uppercase">
                     <Sparkles className="size-3.5" /> bezier-easing · Single Source
                   </div>
-                  <h2 className="mt-1 font-serif text-2xl font-bold text-espresso">动效与缓动中枢</h2>
+                  <h2 className="mt-1 font-serif text-2xl font-bold text-espresso">Motion & Easing Hub</h2>
                   <p className="mt-1 text-xs leading-relaxed text-mocha">
-                    拖动 P1 / P2 手柄（y 可超出 [0,1] 制造过冲），同一条曲线实时注入 Motion、GSAP、CSS、NumberFlow、dnd-kit 与进度环。
+                    Drag the P1 / P2 handles (y can go outside [0,1] for overshoot); the same curve is injected live into Motion, GSAP, CSS, NumberFlow, dnd-kit and the progress ring.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setLabOpen(false)}
-                  aria-label="关闭缓动中枢"
+                  aria-label="Close easing hub"
                   className="mt-1 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-[#ded3c3] bg-white/70 text-espresso transition-colors hover:bg-white"
                 >
                   <X className="size-4" />
@@ -202,7 +202,7 @@ export function EasingLab() {
                 {/* Presets */}
                 <section>
                   <div className="mb-3 flex items-center justify-between">
-                    <h3 className="text-xs font-semibold tracking-wider text-mocha uppercase">01 · 场景预设</h3>
+                    <h3 className="text-xs font-semibold tracking-wider text-mocha uppercase">01 · Scenario presets</h3>
                     <span className="font-mono text-[11px] text-cognac">{duration.toFixed(2)}s</span>
                   </div>
                   <div className="space-y-2">
@@ -244,13 +244,13 @@ export function EasingLab() {
                 {/* Interactive editor */}
                 <section className="rounded-2xl border border-[#e5dccd] bg-white/80 p-4">
                   <div className="mb-2 flex items-center justify-between">
-                    <h3 className="text-xs font-semibold tracking-wider text-mocha uppercase">02 · 三次贝塞尔编辑器</h3>
+                    <h3 className="text-xs font-semibold tracking-wider text-mocha uppercase">02 · Cubic-bezier editor</h3>
                     <button
                       type="button"
                       onClick={() => applyPreset('precision')}
                       className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-cognac hover:underline"
                     >
-                      <RotateCcw className="size-3" /> 复位
+                      <RotateCcw className="size-3" /> Reset
                     </button>
                   </div>
 
@@ -270,7 +270,7 @@ export function EasingLab() {
                     <line x1={x0} y1={y0} x2={x1} y2={y1} stroke="#cbbda9" strokeDasharray="4 4" />
                     <text x={x0 - 8} y={y0 + 4} textAnchor="end" fontSize="9" fill="#8c7b69" fontFamily="monospace">0</text>
                     <text x={x0 - 8} y={y1 + 4} textAnchor="end" fontSize="9" fill="#8c7b69" fontFamily="monospace">1</text>
-                    <text x={PAD_X + BOX_W - 24} y={yUnitLine - 8} fontSize="9" fill="#a95828" fontFamily="monospace">过冲区</text>
+                    <text x={PAD_X + BOX_W - 24} y={yUnitLine - 8} fontSize="9" fill="#a95828" fontFamily="monospace">Overshoot</text>
 
                     {/* Handles */}
                     <line x1={x0} y1={y0} x2={p1x} y2={p1y} stroke="#b8893e" strokeWidth="2" />
@@ -328,19 +328,19 @@ export function EasingLab() {
                       className="inline-flex cursor-pointer items-center gap-1 rounded-md bg-white px-2 py-1 text-[11px] font-medium text-cognac shadow-sm"
                     >
                       {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
-                      {copied ? '已复制' : '复制'}
+                      {copied ? 'Copied' : 'Copy'}
                     </button>
                   </div>
                   <p className="mt-2 text-[11px] leading-relaxed text-mocha">
-                    当前液态玻璃位移弹性 <code className="font-mono text-cognac">elasticity = {glassElasticity.toFixed(2)}</code>
-                    （随 y₁ 过冲量联动：过冲越大，玻璃镜片跟随指针越「Q 弹」）。
+                     Current liquid-glass elasticity <code className="font-mono text-cognac">elasticity = {glassElasticity.toFixed(2)}</code>
+                    (linked to y₁ overshoot: more overshoot makes the glass lens follow the pointer with more spring).
                   </p>
                 </section>
 
                 {/* Live bench */}
                 <section className="rounded-2xl border border-[#e5dccd] bg-white/80 p-4">
                   <div className="mb-3 flex items-center justify-between">
-                    <h3 className="text-xs font-semibold tracking-wider text-mocha uppercase">03 · 实时轨道预览</h3>
+                    <h3 className="text-xs font-semibold tracking-wider text-mocha uppercase">03 · Live track preview</h3>
                     <button
                       type="button"
                       onClick={() => {
@@ -349,13 +349,13 @@ export function EasingLab() {
                       }}
                       className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-espresso px-3 py-1.5 text-xs font-medium text-[#f6efe4]"
                     >
-                      <Play className="size-3" /> 播放测试
+                      <Play className="size-3" /> Play test
                     </button>
                   </div>
                   <div ref={trackRef} className="space-y-3">
                     <div className="rounded-xl bg-[#f4efe7] p-2.5">
                       <div className="mb-1.5 flex justify-between text-[11px] text-mocha">
-                        <span>位移轨道 · Motion</span>
+                        <span>Translate track · Motion</span>
                         <span className="font-mono">duration {duration}s</span>
                       </div>
                       <div key={`pos-${tick}`} className="h-8">
@@ -369,8 +369,8 @@ export function EasingLab() {
                     </div>
                     <div className="flex items-center justify-between rounded-xl bg-[#f4efe7] p-2.5">
                       <div>
-                        <div className="text-[11px] text-mocha">数字滚动 · NumberFlow</div>
-                        <div className="mt-0.5 text-[10px] text-mocha/70">spinTiming & transformTiming 同步曲线</div>
+                        <div className="text-[11px] text-mocha">Number roll · NumberFlow</div>
+                        <div className="mt-0.5 text-[10px] text-mocha/70">spinTiming &amp; transformTiming share the curve</div>
                       </div>
                       <NumberFlow
                         value={benchValue}
@@ -381,7 +381,7 @@ export function EasingLab() {
                       />
                     </div>
                     <div className="rounded-xl bg-[#f4efe7] p-2.5">
-                      <div className="mb-1.5 text-[11px] text-mocha">缩放弹性 · Scale</div>
+                      <div className="mb-1.5 text-[11px] text-mocha">Scale spring</div>
                       <div className="flex justify-center py-1" key={`scale-${tick}`}>
                         <motion.div
                           initial={{ scaleX: 0.45, opacity: 0.45 }}
@@ -401,13 +401,13 @@ export function EasingLab() {
                     }}
                     className="mt-3 w-full cursor-pointer rounded-xl border border-cognac/30 bg-cognac/5 py-2 text-xs font-semibold text-cognac hover:bg-cognac/10"
                   >
-                    回到顶部 · 用当前曲线重播 Hero 标题 (GSAP)
+                    Back to top · Replay Hero headline with this curve (GSAP)
                   </button>
                 </section>
 
                 {/* Engine mapping table */}
                 <section className="rounded-2xl border border-[#e5dccd] bg-[#1c140f] p-4 text-[#e8dccb]">
-                  <h3 className="mb-3 text-xs font-semibold tracking-wider text-brass-light uppercase">04 · 实时参数分发</h3>
+                  <h3 className="mb-3 text-xs font-semibold tracking-wider text-brass-light uppercase">04 · Live parameter distribution</h3>
                   <dl className="space-y-2 font-mono text-[11px]">
                     <div className="flex justify-between gap-2">
                       <dt className="text-[#a89987]">Motion ease</dt>
@@ -445,7 +445,7 @@ export function EasingLab() {
 function PresetIdBadge({ presetId }: { presetId: PresetId }) {
   return (
     <p className="pb-2 text-center text-[11px] text-mocha/70">
-      缓动中枢 ID: <span className="font-mono">{presetId}</span> · 提示：B2B 报价数字建议用「精工克制」，礼盒开关可用「液态回弹」
+      Easing ID: <span className="font-mono">{presetId}</span> · Tip: use “Precision” for B2B quote numbers and “Liquid Bounce” for gift-box switches
     </p>
   );
 }

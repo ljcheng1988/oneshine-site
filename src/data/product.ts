@@ -11,10 +11,10 @@ export interface Silhouette {
 }
 
 export const SILHOUETTES: Silhouette[] = [
-  { id: 'rect', name: '圆角方牌', en: 'Classic Tag', sizeLabel: '58 × 40 mm', moq: 300, geom: [280, 192, 26, 26, 26, 26] },
-  { id: 'oval', name: '椭圆吊牌', en: 'Oval Charm', sizeLabel: '56 × 38 mm', moq: 300, geom: [292, 198, 146, 99, 146, 99] },
-  { id: 'arch', name: '拱形门牌', en: 'Arch Plaque', sizeLabel: '54 × 42 mm', moq: 500, geom: [262, 216, 131, 108, 22, 22] },
-  { id: 'circle', name: '圆形皮牌', en: 'Round Coin', sizeLabel: 'Ø 46 mm', moq: 500, geom: [236, 236, 118, 118, 118, 118] },
+  { id: 'rect', name: 'Classic Tag', en: 'Classic Tag', sizeLabel: '58 × 40 mm', moq: 300, geom: [280, 192, 26, 26, 26, 26] },
+  { id: 'oval', name: 'Oval Charm', en: 'Oval Charm', sizeLabel: '56 × 38 mm', moq: 300, geom: [292, 198, 146, 99, 146, 99] },
+  { id: 'arch', name: 'Arch Plaque', en: 'Arch Plaque', sizeLabel: '54 × 42 mm', moq: 500, geom: [262, 216, 131, 108, 22, 22] },
+  { id: 'circle', name: 'Round Coin', en: 'Round Coin', sizeLabel: 'Ø 46 mm', moq: 500, geom: [236, 236, 118, 118, 118, 118] },
 ];
 
 export interface LeatherColor {
@@ -31,14 +31,14 @@ export interface LeatherColor {
 }
 
 export const LEATHER_COLORS: LeatherColor[] = [
-  { id: 'cognac', name: '干邑棕', en: 'Cognac', code: 'SG-PU-041', hex: '#a95828', edge: '#5b250d', light: false, grain: 1.25, priceAdd: 0, finish: '荔枝纹半哑光' },
-  { id: 'espresso', name: '焦茶棕', en: 'Espresso', code: 'SG-PU-019', hex: '#4b2b1d', edge: '#26120a', light: false, grain: 1.15, priceAdd: 0.1, finish: '平纹细摔纹' },
-  { id: 'nero', name: '经典黑', en: 'Nero Black', code: 'SG-PU-001', hex: '#262321', edge: '#0f0e0d', light: false, grain: 1.1, priceAdd: 0, finish: '十字纹细纹' },
-  { id: 'sand', name: '燕麦米', en: 'Oat Sand', code: 'SG-PU-077', hex: '#d3bda0', edge: '#8a7050', light: true, grain: 0.95, priceAdd: 0.15, finish: '纳帕纹柔雾面' },
-  { id: 'bordeaux', name: '勃艮第红', en: 'Bordeaux', code: 'SG-PU-052', hex: '#6d2329', edge: '#380e12', light: false, grain: 1.2, priceAdd: 0.12, finish: '油蜡感微亮面' },
-  { id: 'moss', name: '苔藓绿', en: 'Moss Green', code: 'SG-PU-063', hex: '#49543d', edge: '#232b1c', light: false, grain: 1.3, priceAdd: 0.15, finish: '荔枝纹哑光' },
-  { id: 'slate', name: '雾灰蓝', en: 'Mist Slate', code: 'SG-PU-086', hex: '#5b6774', edge: '#2c353e', light: false, grain: 1.0, priceAdd: 0.18, finish: '细腻羊仔纹' },
-  { id: 'apricot', name: '奶油杏', en: 'Cream Apricot', code: 'SG-PU-091', hex: '#d89e77', edge: '#8b4e2d', light: true, grain: 1.05, priceAdd: 0.12, finish: '小羊纹柔光' },
+  { id: 'cognac', name: 'Cognac', en: 'Cognac', code: 'SG-PU-041', hex: '#a95828', edge: '#5b250d', light: false, grain: 1.25, priceAdd: 0, finish: 'Lychee grain · semi-matte' },
+  { id: 'espresso', name: 'Espresso', en: 'Espresso', code: 'SG-PU-019', hex: '#4b2b1d', edge: '#26120a', light: false, grain: 1.15, priceAdd: 0.1, finish: 'Smooth grain · tumbled' },
+  { id: 'nero', name: 'Nero Black', en: 'Nero Black', code: 'SG-PU-001', hex: '#262321', edge: '#0f0e0d', light: false, grain: 1.1, priceAdd: 0, finish: 'Cross-hatch fine grain' },
+  { id: 'sand', name: 'Oat Sand', en: 'Oat Sand', code: 'SG-PU-077', hex: '#d3bda0', edge: '#8a7050', light: true, grain: 0.95, priceAdd: 0.15, finish: 'Nappa grain · soft matte' },
+  { id: 'bordeaux', name: 'Bordeaux', en: 'Bordeaux', code: 'SG-PU-052', hex: '#6d2329', edge: '#380e12', light: false, grain: 1.2, priceAdd: 0.12, finish: 'Waxed finish · light sheen' },
+  { id: 'moss', name: 'Moss Green', en: 'Moss Green', code: 'SG-PU-063', hex: '#49543d', edge: '#232b1c', light: false, grain: 1.3, priceAdd: 0.15, finish: 'Lychee grain · matte' },
+  { id: 'slate', name: 'Mist Slate', en: 'Mist Slate', code: 'SG-PU-086', hex: '#5b6774', edge: '#2c353e', light: false, grain: 1.0, priceAdd: 0.18, finish: 'Fine lambskin grain' },
+  { id: 'apricot', name: 'Cream Apricot', en: 'Cream Apricot', code: 'SG-PU-091', hex: '#d89e77', edge: '#8b4e2d', light: true, grain: 1.05, priceAdd: 0.12, finish: 'Lamb grain · soft sheen' },
 ];
 
 export type HardwareId = 'brass' | 'gold' | 'gunmetal' | 'silver';
@@ -53,18 +53,18 @@ export interface HardwareFinish {
 }
 
 export const HARDWARE: HardwareFinish[] = [
-  { id: 'brass', name: '拉丝黄铜', en: 'Brushed Brass', stops: ['#f4e1ad', '#c19448', '#7e5720', '#ecd08b'], surcharge: 0, saltSpray: '48h 盐雾测试' },
-  { id: 'gold', name: '浅香槟金', en: 'Pale Gold', stops: ['#fff4d2', '#d7b566', '#9b782d', '#f7e6b6'], surcharge: 0.15, saltSpray: '72h 盐雾测试' },
-  { id: 'gunmetal', name: '枪灰黑镍', en: 'Gunmetal', stops: ['#888e96', '#454a51', '#202327', '#6f757e'], surcharge: 0.18, saltSpray: '72h 盐雾测试' },
-  { id: 'silver', name: '哑光镍银', en: 'Satin Nickel', stops: ['#f5f6f8', '#bcc2ca', '#7d8590', '#e4e7ec'], surcharge: 0.08, saltSpray: '48h 盐雾测试' },
+  { id: 'brass', name: 'Brushed Brass', en: 'Brushed Brass', stops: ['#f4e1ad', '#c19448', '#7e5720', '#ecd08b'], surcharge: 0, saltSpray: '48h salt-spray tested' },
+  { id: 'gold', name: 'Pale Gold', en: 'Pale Gold', stops: ['#fff4d2', '#d7b566', '#9b782d', '#f7e6b6'], surcharge: 0.15, saltSpray: '72h salt-spray tested' },
+  { id: 'gunmetal', name: 'Gunmetal', en: 'Gunmetal', stops: ['#888e96', '#454a51', '#202327', '#6f757e'], surcharge: 0.18, saltSpray: '72h salt-spray tested' },
+  { id: 'silver', name: 'Satin Nickel', en: 'Satin Nickel', stops: ['#f5f6f8', '#bcc2ca', '#7d8590', '#e4e7ec'], surcharge: 0.08, saltSpray: '48h salt-spray tested' },
 ];
 
 export type LogoMethod = 'deboss' | 'foil' | 'print';
 
 export const LOGO_METHODS: { id: LogoMethod; name: string; en: string; surcharge: number; note: string }[] = [
-  { id: 'deboss', name: '盲压凹印', en: 'Blind Deboss', surcharge: 0, note: '无色压凹 0.2mm，低调内敛，铜模压印' },
-  { id: 'foil', name: '黄铜烫金', en: 'Gold Foil', surcharge: 0.35, note: '进口电化铝烫箔，12 色金属箔可选' },
-  { id: 'print', name: '单色丝印', en: 'Screen Print', surcharge: 0.22, note: '高附着力 PU 专用油墨，百格测试 5B' },
+  { id: 'deboss', name: 'Blind Deboss', en: 'Blind Deboss', surcharge: 0, note: 'Colorless 0.2mm deboss, understated and refined, pressed with a brass die' },
+  { id: 'foil', name: 'Gold Foil', en: 'Gold Foil', surcharge: 0.35, note: 'Imported metallic foil, 12 metallic colors available' },
+  { id: 'print', name: 'Screen Print', en: 'Screen Print', surcharge: 0.22, note: 'High-adhesion ink for PU, cross-hatch tape test 5B' },
 ];
 
 export interface CraftOption {
@@ -81,63 +81,63 @@ export interface CraftOption {
 export const CRAFTS: CraftOption[] = [
   {
     id: 'edge',
-    name: '手工三遍油边',
+    name: 'Triple Edge Paint',
     en: 'Triple Edge Paint',
     surcharge: 0.25,
     minMoq: 300,
     leadAdd: 0,
-    summary: '边油饱满圆润，弯折不开裂',
-    specs: ['环保水性 PU 边油 · RoHS 认证', '打磨→涂刷→烘烤 循环 3 次', '耐曲折测试 20,000 次无裂纹'],
+    summary: 'Plump, rounded edge paint that will not crack when bent',
+    specs: ['Water-based PU edge paint · RoHS certified', 'Sanding → painting → baking, 3 cycles', 'Flex test: 20,000 bends without cracking'],
   },
   {
     id: 'stitch',
-    name: '鞍式双针车线',
+    name: 'Saddle Stitch',
     en: 'Saddle Stitch',
     surcharge: 0.3,
     minMoq: 300,
     leadAdd: 0,
-    summary: '高士邦邦迪线，针距均匀挺括',
-    specs: ['8 针/英寸 · 针距公差 ±0.15mm', '邦迪尼龙线 · 耐磨不起毛', '支持撞色线 / 同色系线定制'],
+    summary: 'Bonded thread with an even, crisp stitch pitch',
+    specs: ['8 stitches/inch · pitch tolerance ±0.15mm', 'Bonded nylon thread · abrasion-resistant, no fuzz', 'Contrast or tonal thread available'],
   },
   {
     id: 'emboss',
-    name: '满版几何暗纹',
+    name: 'Pattern Emboss',
     en: 'Pattern Emboss',
     surcharge: 0.4,
     minMoq: 500,
     leadAdd: 2,
-    summary: '老花/菱格压纹增加皮面辨识度',
-    specs: ['精雕黄铜模具 · 纹深 0.18mm', '恒温 165°C 高周波定型', '支持来稿定制专属老花底纹'],
+    summary: 'Monogram or diamond embossing for a distinctive surface',
+    specs: ['Engraved brass die · 0.18mm depth', 'Constant 165°C high-frequency forming', 'Custom artwork for your own house pattern'],
   },
   {
     id: 'tag',
-    name: '品牌织唛挂袢',
+    name: 'Woven Label',
     en: 'Woven Label',
     surcharge: 0.35,
     minMoq: 300,
     leadAdd: 1,
-    summary: '皮牌顶部拼接高密品牌织唛',
-    specs: ['100D 高密涤纶纱 · 不掉色', '木梭机织唛边缘不毛边', '支持对折/三角折/挂耳三种折法'],
+    summary: 'High-density woven label joined at the top of the tag',
+    specs: ['100D high-density polyester · colorfast', 'Shuttle-loom edges, no fraying', 'Center fold / triangle fold / loop fold'],
   },
   {
     id: 'card',
-    name: '特种纸腰封',
+    name: 'Paper Belly Band',
     en: 'Paper Belly Band',
     surcharge: 0.45,
     minMoq: 300,
     leadAdd: 2,
-    summary: '买手店/快闪店到手即可上架',
-    specs: ['350g 意大利触感纸 · 压细布纹', 'CMYK 四色 + 局部 UV 工艺', '可印品牌条形码与护理说明'],
+    summary: 'Shelf-ready for concept stores and pop-ups',
+    specs: ['350g Italian textured paper · fine cloth emboss', 'CMYK four-color + spot UV', 'Printable barcode and care instructions'],
   },
   {
     id: 'box',
-    name: '抽屉礼盒包装',
+    name: 'Drawer Gift Box',
     en: 'Drawer Gift Box',
     surcharge: 1.2,
     minMoq: 500,
     leadAdd: 3,
-    summary: '企业礼赠/周年庆首选配置',
-    specs: ['牛皮纸抽屉盒 + 绒布内托', '盒盖烫金 Logo + 丝带拉手', '单盒独立OPP袋防尘包装'],
+    summary: 'The go-to for corporate gifting and anniversaries',
+    specs: ['Kraft drawer box + velvet insert', 'Foil-stamped logo on lid + ribbon pull', 'Each box in an individual OPP dust bag'],
   },
 ];
 
@@ -152,10 +152,10 @@ export interface PriceTier {
 }
 
 export const PRICE_TIERS: PriceTier[] = [
-  { id: 'starter', label: '初创试单档', min: 300, max: 499, discount: 1, leadDays: 15, perks: ['免费打样 1 款 (大货退样品费)', '标准刀模免刀模费', '普通 OPP 独立袋'] },
-  { id: 'standard', label: '品牌量产档', min: 500, max: 1999, discount: 0.9, leadDays: 12, perks: ['免费色卡寄样', '支持混色混款 (每色≥100)', '专属跟单质检报告'] },
-  { id: 'volume', label: '渠道集采档', min: 2000, max: 4999, discount: 0.8, leadDays: 16, perks: ['免费开专属私模刀模', 'FOB 深圳/广州港口价', 'SGS 出货前抽检'] },
-  { id: 'oem', label: '年度 OEM 档', min: 5000, max: Infinity, discount: 0.7, leadDays: 22, perks: ['年度锁价协议', '专属产线排期', '定制防伪吊牌与溯源码'] },
+  { id: 'starter', label: 'Starter Trial', min: 300, max: 499, discount: 1, leadDays: 15, perks: ['1 free sample (credited back on bulk order)', 'Standard die fee waived', 'Standard individual OPP bag'] },
+  { id: 'standard', label: 'Brand Production', min: 500, max: 1999, discount: 0.9, leadDays: 12, perks: ['Free swatch card samples', 'Mixed colors/styles (min 100 per color)', 'Dedicated merchandiser QC report'] },
+  { id: 'volume', label: 'Channel Volume', min: 2000, max: 4999, discount: 0.8, leadDays: 16, perks: ['Free custom die', 'FOB Shenzhen / Guangzhou port pricing', 'Pre-shipment SGS inspection'] },
+  { id: 'oem', label: 'Annual OEM', min: 5000, max: Infinity, discount: 0.7, leadDays: 22, perks: ['Annual price-lock agreement', 'Dedicated production line scheduling', 'Custom anti-counterfeit hangtag & traceability code'] },
 ];
 
 export const SAMPLE_RETAIL_UNIT = 29.8;
@@ -224,12 +224,12 @@ export interface SampleItem {
 }
 
 export const INITIAL_SAMPLES: SampleItem[] = [
-  { id: 's1', sku: 'SG-KC-101', title: '干邑荔枝纹钥匙扣', material: '1.8mm PU · 黄铜环', colorHex: '#a95828', edge: '#5b250d', shape: 'rect', craftTag: '盲压凹印', leadDays: 3, price: 18, enabled: true },
-  { id: 's2', sku: 'SG-LT-204', title: '燕麦米椭圆行李牌', material: '2.2mm PU · 镍银扣', colorHex: '#d3bda0', edge: '#8a7050', shape: 'oval', craftTag: '丝印+纸卡', leadDays: 4, price: 26, enabled: true },
-  { id: 's3', sku: 'SG-KC-118', title: '勃艮第烫金门牌', material: '1.6mm PU · 香槟金', colorHex: '#6d2329', edge: '#380e12', shape: 'arch', craftTag: '烫金 Logo', leadDays: 3, price: 22, enabled: true },
-  { id: 's4', sku: 'SG-BC-309', title: '苔藓绿迷你挂饰', material: '1.5mm PU · 枪黑环', colorHex: '#49543d', edge: '#232b1c', shape: 'circle', craftTag: '织唛拼接', leadDays: 5, price: 28, enabled: false },
-  { id: 's5', sku: 'SG-KC-126', title: '雾灰蓝几何纹扣', material: '1.8mm PU · 黑镍环', colorHex: '#5b6774', edge: '#2c353e', shape: 'rect', craftTag: '几何暗纹', leadDays: 4, price: 24, enabled: true },
-  { id: 's6', sku: 'SG-KC-130', title: '焦茶油蜡复古牌', material: '2.0mm PU · 黄铜环', colorHex: '#4b2b1d', edge: '#26120a', shape: 'arch', craftTag: '烫银+礼盒', leadDays: 5, price: 32, enabled: false },
+  { id: 's1', sku: 'SG-KC-101', title: 'Cognac Lychee Keychain', material: '1.8mm PU · brass ring', colorHex: '#a95828', edge: '#5b250d', shape: 'rect', craftTag: 'Blind Deboss', leadDays: 3, price: 18, enabled: true },
+  { id: 's2', sku: 'SG-LT-204', title: 'Oat Sand Oval Luggage Tag', material: '2.2mm PU · nickel snap', colorHex: '#d3bda0', edge: '#8a7050', shape: 'oval', craftTag: 'Screen print + card', leadDays: 4, price: 26, enabled: true },
+  { id: 's3', sku: 'SG-KC-118', title: 'Bordeaux Foil Arch Plaque', material: '1.6mm PU · pale gold', colorHex: '#6d2329', edge: '#380e12', shape: 'arch', craftTag: 'Foil logo', leadDays: 3, price: 22, enabled: true },
+  { id: 's4', sku: 'SG-BC-309', title: 'Moss Green Mini Charm', material: '1.5mm PU · gunmetal ring', colorHex: '#49543d', edge: '#232b1c', shape: 'circle', craftTag: 'Woven label', leadDays: 5, price: 28, enabled: false },
+  { id: 's5', sku: 'SG-KC-126', title: 'Mist Slate Geometric Tag', material: '1.8mm PU · black nickel ring', colorHex: '#5b6774', edge: '#2c353e', shape: 'rect', craftTag: 'Geometric emboss', leadDays: 4, price: 24, enabled: true },
+  { id: 's6', sku: 'SG-KC-130', title: 'Espresso Waxed Vintage Tag', material: '2.0mm PU · brass ring', colorHex: '#4b2b1d', edge: '#26120a', shape: 'arch', craftTag: 'Silver foil + gift box', leadDays: 5, price: 32, enabled: false },
 ];
 
 /* ---------- Color helpers ---------- */

@@ -10,7 +10,7 @@ import { useStudio } from '@/state/studio';
 import { useEasing } from '@/lib/easing';
 import { cn } from '@/lib/utils';
 
-const TRADE_TERMS = ['EXW 出厂价', 'FOB 港口价', 'DDP 包税到门'] as const;
+const TRADE_TERMS = ['EXW', 'FOB', 'DDP'] as const;
 
 export function Rfq() {
   const {
@@ -30,10 +30,10 @@ export function Rfq() {
   } = useStudio();
   const { transition, flowTransform, flowSpin, css } = useEasing();
 
-  const [company, setCompany] = useState('杭州栖木生活方式买手店');
+  const [company, setCompany] = useState('Qimu Lifestyle Concept Store');
   const [contact, setContact] = useState('buyer@qimu-retail.example');
-  const [terms, setTerms] = useState<(typeof TRADE_TERMS)[number]>('FOB 港口价');
-  const [notes, setNotes] = useState('希望皮牌边缘油边与 Logo 烫金对色卡 Pantone 19-1532TCX，样品盒按清单顺序优先打样。');
+  const [terms, setTerms] = useState<(typeof TRADE_TERMS)[number]>('FOB');
+  const [notes, setNotes] = useState('Please match the edge paint and foil logo to Pantone 19-1532 TCX. Prioritize the sample box in the listed order.');
   const [status, setStatus] = useState<AsyncStatus>('idle');
   const [rfqNo, setRfqNo] = useState('SG-RFQ-2027-0108');
   const [error, setError] = useState('');
@@ -44,40 +44,40 @@ export function Rfq() {
     setStatus((s) => (s === 'success' ? 'idle' : s));
   }, [configHash]);
 
-  const methodLabel = method === 'foil' ? '黄铜烫金' : method === 'deboss' ? '盲压凹印' : '单色丝印';
+  const methodLabel = method === 'foil' ? 'Gold Foil' : method === 'deboss' ? 'Blind Deboss' : 'Screen Print';
   const craftLabels = quote.enabledCrafts.map((c) => c.name);
   const sampleOrderText = activeSampleItems.length
     ? activeSampleItems.map((s, i) => `${i + 1}.${s.title}(${s.leadDays}d)`).join(' → ')
-    : '暂未勾选样品';
+    : 'No samples selected';
   const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
 
   const buildRfqText = () =>
     [
-      '【素革工坊 SUGE ATELIER · B2B 定制询价单】',
-      `单据编号：${rfqNo}（${today}）`,
-      `公司/品牌：${company}`,
-      `联系方式：${contact}`,
-      `贸易条款：${terms}`,
+      '[SUGE ATELIER · B2B Custom RFQ]',
+      `RFQ No.: ${rfqNo} (${today})`,
+      `Company / Brand: ${company}`,
+      `Contact: ${contact}`,
+      `Trade terms: ${terms}`,
       '----------------------------------------',
-      `刀模廓形：${silhouette.name} (${silhouette.sizeLabel})`,
-      `皮料色号：${leather.name} ${leather.code} (${leather.finish})`,
-      `五金电镀：${hardware.name} (${hardware.saltSpray})`,
-      `Logo 工艺：${methodLabel}｜字样：${logoText || 'SUGE'}`,
-      `附加工艺：${craftLabels.length ? craftLabels.join('、') : '标准配置（无加项）'}`,
-      `私模刀模：${customDie ? (quote.toolFee === 0 ? '需要（已达 2000 件免费）' : `需要 (¥${quote.toolFee})`) : '标准公模'}`,
-      `采购数量：${qty} 件（MOQ ${quote.moq} 件）`,
-      `预估单价：¥${quote.unitPrice.toFixed(2)} / 件`,
-      `预估总额：¥${quote.total.toLocaleString()}`,
-      `预计交期：约 ${quote.leadDays} 天`,
-      `打样优先顺序：${sampleOrderText}`,
-      `补充备注：${notes || '无'}`,
+      `Silhouette: ${silhouette.name} (${silhouette.sizeLabel})`,
+      `Leather: ${leather.name} ${leather.code} (${leather.finish})`,
+      `Hardware: ${hardware.name} (${hardware.saltSpray})`,
+      `Logo method: ${methodLabel} | Lettering: ${logoText || 'SUGE'}`,
+      `Extra crafts: ${craftLabels.length ? craftLabels.join(', ') : 'Standard configuration (no add-ons)'}`,
+      `Custom die: ${customDie ? (quote.toolFee === 0 ? 'Yes (free at 2,000+ pcs)' : `Yes (¥${quote.toolFee})`) : 'Standard stock die'}`,
+      `Quantity: ${qty} pcs (MOQ ${quote.moq} pcs)`,
+      `Estimated unit price: ¥${quote.unitPrice.toFixed(2)} / pc`,
+      `Estimated total: ¥${quote.total.toLocaleString('en-US')}`,
+      `Estimated lead time: ~${quote.leadDays} days`,
+      `Sampling priority: ${sampleOrderText}`,
+      `Notes: ${notes || 'None'}`,
       '----------------------------------------',
-      '请提供正式含税报价、色卡寄送时效与打样排期，谢谢！',
+      'Please send a formal tax-inclusive quotation, swatch dispatch timing and sampling schedule. Thank you!',
     ].join('\n');
 
   const handleSubmit = () => {
     if (!company.trim() || !contact.trim()) {
-      setError('请填写品牌名称与联系方式，方便我们回传正式报价单。');
+      setError('Please enter your company name and contact details so we can send back a formal quotation.');
       return;
     }
     setError('');
@@ -106,7 +106,7 @@ export function Rfq() {
           <div className="text-xs font-semibold tracking-[0.24em] text-brass-light uppercase">05 / Request For Quotation</div>
           <SplitText
             tag="h2"
-            text="一键生成专业询价单"
+            text="Generate a professional RFQ in one click"
             splitType="words, chars"
             trigger="view"
             effect="rise"
@@ -116,7 +116,7 @@ export function Rfq() {
             className="mt-2 font-serif text-3xl font-bold text-[#fbf3e4] sm:text-4xl lg:text-[44px]"
           />
           <p className="mt-3 text-sm leading-relaxed text-[#cbb79d] sm:text-base">
-            已自动汇总皮料、五金、工艺、数量与样品盒优先级。可直接复制格式化文本发给采购/微信客户，或模拟提交获取专属 RFQ 编号。
+            Your leather, hardware, crafts, quantity and sample-box priority are compiled automatically. Copy the formatted text to send to your sourcing contact, or submit it to receive a dedicated RFQ number.
           </p>
         </div>
 
@@ -126,27 +126,27 @@ export function Rfq() {
             <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-7">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="block text-xs font-medium text-[#d8cab8]">
-                  公司 / 品牌名称 <span className="text-cognac">*</span>
+                  Company / Brand name <span className="text-cognac">*</span>
                   <input
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    placeholder="如：XX 品牌贸易公司"
+                    placeholder="e.g. Northwind Brand Trading Co."
                     className="mt-2 h-11 w-full rounded-xl border border-white/12 bg-espresso/60 px-3.5 text-sm text-[#fbf3e4] outline-none transition-colors focus:border-brass-light"
                   />
                 </label>
                 <label className="block text-xs font-medium text-[#d8cab8]">
-                  邮箱 / WhatsApp <span className="text-cognac">*</span>
+                  Email / WhatsApp <span className="text-cognac">*</span>
                   <input
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
-                    placeholder="便于接收正式报价单"
+                    placeholder="So we can send the formal quotation"
                     className="mt-2 h-11 w-full rounded-xl border border-white/12 bg-espresso/60 px-3.5 text-sm text-[#fbf3e4] outline-none transition-colors focus:border-brass-light"
                   />
                 </label>
               </div>
 
               <div className="mt-5">
-                <div className="mb-2 text-xs font-medium text-[#d8cab8]">报价贸易条款</div>
+                <div className="mb-2 text-xs font-medium text-[#d8cab8]">Trade terms (Incoterms)</div>
                 <div className="grid grid-cols-3 gap-2 rounded-2xl bg-espresso/70 p-1.5 ring-1 ring-white/10">
                   {TRADE_TERMS.map((t) => {
                     const active = terms === t;
@@ -175,7 +175,7 @@ export function Rfq() {
               </div>
 
               <label className="mt-5 block text-xs font-medium text-[#d8cab8]">
-                补充需求 / Pantone 色号 / 包装说明
+                Requirements / Pantone reference / packaging notes
                 <textarea
                   rows={3}
                   value={notes}
@@ -200,9 +200,9 @@ export function Rfq() {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <AsyncButton
                   status={status}
-                  idleText="提交询价单 · 获取核价"
-                  loadingText="正在核算刀模与阶梯价…"
-                  successText="询价单已提交 · 已生成编号"
+                  idleText="Submit RFQ · Get pricing"
+                  loadingText="Calculating die & tier pricing…"
+                  successText="RFQ submitted · Number generated"
                   onClick={handleSubmit}
                   transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                 />
@@ -220,9 +220,9 @@ export function Rfq() {
                   >
                     <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-300" />
                     <div>
-                      <div className="font-semibold">询价单已进入快速核价队列（演示）</div>
+                      <div className="font-semibold">RFQ entered the priority pricing queue (demo)</div>
                       <div className="mt-1 text-emerald-100/80">
-                        专属编号 <span className="font-mono font-bold text-emerald-200">{rfqNo}</span> · 资深大客户经理将在 2 个工作小时内回复含税报价单与免费色卡寄送链接。修改上方配置会自动重置为待提交状态。
+                        Reference number <span className="font-mono font-bold text-emerald-200">{rfqNo}</span> · A senior account manager will reply within 2 business hours with a tax-inclusive quote and free swatch dispatch link. Changing the configuration above resets this to pending.
                       </div>
                     </div>
                   </motion.div>
@@ -231,7 +231,7 @@ export function Rfq() {
             </div>
 
             <p className="px-2 text-[11px] leading-relaxed text-[#9e8e7b]">
-              动效拆解：AsyncButton 采用 Animate UI 图标/文本重叠插槽（grid overlap）避免布局抖动；CopyActionButton 把官方 icons-lucide-copy 的 rect/path 位移变体与 RippleButton 涟漪叠加在同一层。
+              Motion notes: AsyncButton uses Animate UI overlapping icon/text slots (grid overlap) to avoid layout jank; CopyActionButton layers the official icons-lucide-copy rect/path shift over a RippleButton ripple.
             </p>
           </div>
 
@@ -248,7 +248,7 @@ export function Rfq() {
                 <div className="flex items-center gap-3">
                   <div className="grid size-10 place-items-center rounded-xl bg-espresso font-serif text-lg font-bold text-brass-light">S</div>
                   <div>
-                    <div className="font-serif text-base font-bold">素革工坊 · 定制询价单</div>
+                    <div className="font-serif text-base font-bold">SUGE ATELIER · Custom RFQ</div>
                     <div className="font-mono text-[10px] tracking-widest text-mocha uppercase">Request For Quotation</div>
                   </div>
                 </div>
@@ -260,38 +260,39 @@ export function Rfq() {
 
               <div className="px-6 py-6 sm:px-8">
                 <dl className="divide-y divide-[#efe7db] text-xs sm:text-[13px]">
-                  <Row label="采购主体">{company || '—'}</Row>
-                  <Row label="联系方式">{contact || '—'}</Row>
-                  <Row label="贸易条款">
+                  <Row label="Bill to">{company || '—'}</Row>
+                  <Row label="Contact">{contact || '—'}</Row>
+                  <Row label="Trade terms">
                     <span className="rounded-md bg-cognac/10 px-2 py-0.5 font-semibold text-cognac">{terms}</span>
                   </Row>
-                  <Row label="刀模廓形">
+                  <Row label="Silhouette">
                     {silhouette.name} <span className="ml-1 font-mono text-xs text-mocha">({silhouette.sizeLabel})</span>
                   </Row>
-                  <Row label="皮料规格">
+                  <Row label="Leather">
                     <span className="inline-flex items-center gap-2">
                       <span className="size-3 rounded-full ring-1 ring-black/15" style={{ background: leather.hex }} />
                       {leather.name} · {leather.code}
                     </span>
                   </Row>
-                  <Row label="五金与 Logo">
-                    {hardware.name} · {methodLabel}「{logoText || 'SUGE'}」
+                  <Row label="Hardware & logo">
+                    {hardware.name} · {methodLabel} · “{logoText || 'SUGE'}”
                   </Row>
-                  <Row label="附加工艺">
-                    {craftLabels.length ? craftLabels.join(' · ') : '标准素胚配置'}
+                  <Row label="Extra crafts">
+                    {craftLabels.length ? craftLabels.join(' · ') : 'Standard blank configuration'}
                   </Row>
-                  <Row label="打样优先级">
+                  <Row label="Sampling priority">
                     <span className="text-xs leading-relaxed">{sampleOrderText}</span>
                   </Row>
                 </dl>
 
                 <div className="mt-6 rounded-2xl bg-espresso p-5 text-[#f7efe2]">
                   <div className="flex items-center justify-between text-xs text-[#cbb79d]">
-                    <span>采购数量</span>
+                    <span>Quantity</span>
                     <NumberFlow
                       value={qty}
+                      locales="en-US"
                       format={{ useGrouping: true }}
-                      suffix=" 件"
+                      suffix=" pcs"
                       transformTiming={flowTransform}
                       spinTiming={flowSpin}
                       className="font-mono font-bold text-[#f3e6d0]"
@@ -299,9 +300,10 @@ export function Rfq() {
                   </div>
                   <div className="mt-3 flex flex-wrap items-end justify-between gap-2">
                     <div>
-                      <div className="text-[10px] text-[#a89987]">预估出厂总额</div>
+                      <div className="text-[10px] text-[#a89987]">Est. ex-works total</div>
                       <NumberFlow
                         value={quote.total}
+                        locales="en-US"
                         prefix="¥"
                         format={{ useGrouping: true, maximumFractionDigits: 0 }}
                         transformTiming={flowTransform}
@@ -310,16 +312,16 @@ export function Rfq() {
                       />
                     </div>
                     <div className="text-right text-[11px] text-[#cbb79d]">
-                      单价 ¥{quote.unitPrice.toFixed(2)} · 约 {quote.leadDays} 天
+                      Unit ¥{quote.unitPrice.toFixed(2)} · ~{quote.leadDays} days
                     </div>
                   </div>
                 </div>
 
-                {notes && <p className="mt-4 text-xs leading-relaxed text-mocha">备注：{notes}</p>}
+                {notes && <p className="mt-4 text-xs leading-relaxed text-mocha">Notes: {notes}</p>}
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-[#d9cbb6] pt-5">
                   <div className="flex items-center gap-2 text-[11px] text-mocha">
-                    <Mail className="size-3.5 text-cognac" /> 支持邮件 / 微信 / WhatsApp 直接发送
+                    <Mail className="size-3.5 text-cognac" /> Send by email / WeChat / WhatsApp
                   </div>
                   <RippleButton
                     rippleColor="#a95828"
@@ -338,7 +340,7 @@ export function Rfq() {
                     className="h-9 rounded-full border border-[#d5c6b1] bg-white px-3.5 text-xs font-semibold text-espresso"
                   >
                     <span className="flex items-center gap-1.5">
-                      <FileText className="size-3.5 text-cognac" /> 下载 .txt 单据
+                      <FileText className="size-3.5 text-cognac" /> Download .txt RFQ
                     </span>
                   </RippleButton>
                 </div>
@@ -347,7 +349,7 @@ export function Rfq() {
 
             <div className="mt-4 flex items-center justify-between px-2 text-[11px] text-[#9e8e7b]">
               <span className="flex items-center gap-1.5">
-                <MessageSquare className="size-3.5" /> 真工厂、真产线、可视频验厂
+                <MessageSquare className="size-3.5" /> Real factory, real line, video audit available
               </span>
               <span className="flex items-center gap-1 font-mono">
                 <Send className="size-3" /> {css}

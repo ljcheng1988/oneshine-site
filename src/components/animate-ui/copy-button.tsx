@@ -52,8 +52,8 @@ interface CopyActionButtonProps {
 
 export function CopyActionButton({
   getText,
-  label = '复制询价单文本',
-  copiedLabel = '已复制 · 可直接发客户',
+  label = 'Copy RFQ text',
+  copiedLabel = 'Copied · ready to send',
   className,
 }: CopyActionButtonProps) {
   const [copied, setCopied] = React.useState(false);
